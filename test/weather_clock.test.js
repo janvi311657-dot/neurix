@@ -3,7 +3,7 @@
 const assert = require('node:assert/strict');
 const { JSDOM } = require('jsdom');
 
-const widget = require('./weather_clock');
+const widget = require('../weather_clock');
 
 function jsonResponse(data) {
   return { ok: true, json: async () => data };
