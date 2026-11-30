@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+*.bak
+__pycache__/
+*.py[cod]
+renders/
+uploads/
+data/
+online_sources/
