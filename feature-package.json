@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "start": "node server.js",
+    "start": "node feature-server.js",
     "test": "node weather_clock_test.js"
   },
   "description": "Standalone weather dashboard and world clock for NEURIX",
