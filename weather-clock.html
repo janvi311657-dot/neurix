@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEURIX Weather & World Clock</title>
+  <style>
+    :root { color-scheme: dark; font-family: Segoe UI, sans-serif; }
+    body { margin: 0; min-height: 100vh; background: #0b1524; color: #eff7ff; }
+    .widget { max-width: 760px; margin: 24px auto; padding: 20px; }
+    .card { padding: 18px; border: 1px solid #26374d; border-radius: 18px; background: #111f32; }
+    .row { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
+    input, button, select { font: inherit; border-radius: 10px; border: 1px solid #3b4d64; }
+    input, select { width: 100%; box-sizing: border-box; padding: 11px; background: #0c1827; color: #fff; }
+    button { padding: 11px 14px; background: #58c6a0; color: #092016; cursor: pointer; }
+    .weather { display: grid; grid-template-columns: 1fr auto; align-items: center; margin-top: 16px; }
+    .temperature { font-size: 52px; font-weight: 800; }
+    .muted { color: #9fb1c5; }
+    .clocks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+    .clock { text-align: center; padding: 14px 8px; border-radius: 14px; background: #0c1827; }
+    .clock strong { display: block; font-size: 22px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 620px) { .row, .weather { grid-template-columns: 1fr; } .clocks { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="widget">
+    <section class="card" aria-labelledby="weather-title">
+      <h1 id="weather-title">Weather & World Clock</h1>
+      <form id="weather-form" class="row">
+        <label><span class="muted">Location</span><input id="location" name="location" value="New York" autocomplete="off" required></label>
+        <button type="submit">Search</button>
+      </form>
+      <p id="weather-status" class="muted" role="status">Loading…</p>
+      <div id="weather-result" class="weather" hidden>
+        <div><strong id="place"></strong><p id="condition" class="muted"></p></div>
+        <div class="temperature"><span id="temperature"></span>°</div>
+      </div>
+    </section>
+    <section class="card" style="margin-top:16px">
+      <h2>World clocks</h2>
+      <div id="clocks" class="clocks"></div>
+    </section>
+  </main>
+  <script src="weather_clock.js"></script>
+  <script>
+    NEURIXWeatherClock.init(document);
+  </script>
+</body>
+</html>
