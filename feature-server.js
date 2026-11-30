@@ -32,7 +32,7 @@ const server = http.createServer((req, res) => {
     pathname = '/world-clock/index.html';
   }
 
-  const relative = pathname.replace(/^\/+/, '');
+  const relative = pathname.replace(/^\\/+/, '');
   const filePath = path.resolve(root, relative);
   if (filePath !== root && !filePath.startsWith(root + path.sep)) {
     res.writeHead(403); res.end('Forbidden'); return;
@@ -45,7 +45,8 @@ const server = http.createServer((req, res) => {
       return;
     }
 
-    res.writeHead(200, { 'Content-Type': mime[path.extname(filePath).toLower] || 'application/octet-stream' });
+    const extension = path.extname(filePath).toLowerCase();
+    res.writeHead(200, { 'Content-Type': mime[extension] || 'application/octet-stream' });
     fs.createReadStream(filePath).pipe(res);
   });
 });
