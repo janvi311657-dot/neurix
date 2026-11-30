@@ -32,7 +32,7 @@ const server = http.createServer((req, res) => {
     pathname = '/world-clock/index.html';
   }
 
-  const relative = pathname.replace(/^\\/+/, '');
+  const relative = pathname.replace(/^\/+/, '');
   const filePath = path.resolve(root, relative);
   if (filePath !== root && !filePath.startsWith(root + path.sep)) {
     res.writeHead(403); res.end('Forbidden'); return;
@@ -52,5 +52,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(port, '127.0.0.1', () => {
-  console.log(`NEURIX weather features running at http://127.0.0.1:${port}/`);
+  console.log(\`NEURIX weather features running at http://127.0.0.1:\${port}/\`);
 });
