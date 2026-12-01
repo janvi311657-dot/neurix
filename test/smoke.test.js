@@ -21,3 +21,20 @@ test('server binds to loopback by default and exposes health check', () => {
   assert.match(server, /127\.0\.0\.1/);
   assert.match(server, /\/healthz/);
 });
+
+test('AI generation is server-side, optional and rate limited', () => {
+  const server = fs.readFileSync(path.join(root, 'server.js'), 'utf8');
+  assert.match(server, /NEURIX_AI_API_KEY/);
+  assert.match(server, /NEURIX_AI_MODEL/);
+  assert.match(server, /ai_provider_not_configured/);
+  assert.match(server, /RATE_LIMIT/);
+  assert.match(server, /AbortSignal\.timeout/);
+  assert.doesNotMatch(server, /localStorage/);
+});
+test('studio supports editable generated content and safe draft editing', () => {
+  const html = fs.readFileSync(path.join(root, 'public', 'index.html'), 'utf8');
+  assert.match(html, /Generate with AI/);
+  assert.match(html, /id="output"/);
+  assert.match(html, /data-edit/);
+  assert.match(html, /Save draft for review/);
+});
