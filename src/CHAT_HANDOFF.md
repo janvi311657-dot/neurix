@@ -1,5 +1,3 @@
-[Reading 388 lines from start (total: 388 lines, 0 remaining)]
-
 # NEURIX Chat Handoff / Continuity
 Last updated: 2026-11-24 18:59 UTC
 
