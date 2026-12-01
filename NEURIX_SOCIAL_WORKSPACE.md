@@ -18,7 +18,7 @@ Node.js 18 or newer:
 
 ## Prototype limitations
 
-No provider AI, social OAuth, account connection, live analytics, messaging, or publishing integration is active. “Scheduled” is only an internal planning status. No post is published. Draft data is stored in the current browser's localStorage.
+No AI provider credentials or social OAuth connections are configured yet; the AI provider adapter is present, but live analytics, messaging and publishing integrations are not active. “Scheduled” is only an internal planning status. No post is published. Draft data is stored in the current browser's localStorage.
 
 ## Production gates
 
