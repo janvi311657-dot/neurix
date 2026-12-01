@@ -1,5 +1,3 @@
-[Reading 57 lines from start (total: 57 lines, 0 remaining)]
-
 # NEURIX free AI and research providers
 
 ## AI chat providers (optional keys)
