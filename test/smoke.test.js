@@ -72,3 +72,12 @@ test('AI generation endpoint rejects cross-origin browser requests', () => {
   assert.match(server, /allowedOrigins/);
   assert.match(server, /origin_not_allowed/);
 });
+
+test('Repurpose Studio provides platform draft creation and calendar handoff', () => {
+  const html = fs.readFileSync(path.join(root, 'public', 'index.html'), 'utf8');
+  assert.match(html, /id="repurpose"/);
+  assert.match(html, /id="repSource"/);
+  assert.match(html, /Create platform drafts/);
+  assert.match(html, /repSave/);
+  assert.match(html, /Repurposed draft/);
+});
