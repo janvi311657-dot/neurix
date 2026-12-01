@@ -1,0 +1,55 @@
+NEURIX VIDEO CREATION RULES — AUTONOMOUS FAST WORKFLOW (2026-11-26)
+
+USER WORKFLOW REQUIREMENT
+- The user provides only a location/topic. NEURIX/assistant handles the complete workflow end-to-end.
+- NEVER ask the user to download, collect, upload, or provide video clips.
+- NEVER send the user clip links as a substitute for creating the video.
+- Discover, verify, and download suitable real video footage autonomously from sources whose license permits the intended use.
+- If one source fails, try another suitable source. Do not stop at the first failed provider.
+- Never use footage with unclear, non-commercial, or otherwise incompatible permissions for a commercial/social publishing workflow.
+- If sufficient properly licensed footage cannot be sourced, state the exact blocker honestly; do not fabricate completion or substitute photos/AI footage.
+
+HARD TIME TARGET
+- Aim for 10 minutes maximum for the complete creation workflow when sources are accessible.
+- No unnecessary research, repeated searches, repeated previews, intermediate exports, or redundant steps.
+
+FAST WORKFLOW
+1. Take the location/topic and determine the angle in one pass.
+2. Find and autonomously download the best distinct, moving, real video clips with reuse rights compatible with intended publication.
+3. Verify clip integrity, source, and license in one pass; discard unusable/duplicate footage.
+4. Write one concise factual script with hook and CTA.
+5. Generate English offline TTS in one pass (rate -3 where supported).
+6. Edit locally with FFmpeg: vertical 9:16, 1080x1920, 30 fps, natural pacing, ~1-second crossfades, title and timed captions in safe zones.
+7. One-pass QC: duration, clip integrity, narration, caption placement, audio and export settings.
+8. Render once; open/view the final output only once after it is complete and checked.
+
+LOCKED QUALITY / TECHNICAL RULES
+- Final duration 15–20 seconds only.
+- Vertical 9:16, 1080x1920, 30 FPS.
+- Real video footage only; never AI-generated video or photos; never TikTok footage.
+- Prefer moving-camera footage (pan, tilt, tracking, walk-through); avoid static/tripod footage.
+- Avoid featured/model/actor subjects; incidental passersby acceptable.
+- Default 5 distinct scenes unless user specifies an exact count; use fewer only if fewer distinct, relevant, licensed clips are genuinely available. Never duplicate footage to fake scene variety.
+- Natural pacing, ~1-second crossfades.
+- Truthful, relevant 0–3 second hook; spoken and on-screen CTA.
+- English TTS; captions in English unless user asks otherwise. Existing Microsoft David/Zira offline voices only; no unsupported language claims.
+- Titles/captions in middle safe zone; avoid top/bottom UI bands.
+- Existing bold Arial styling; no new apps or unnecessary installs.
+- Render locally with FFmpeg. CapCut integration is not implemented.
+- Keep source URLs, creator, license, license URL, and attribution requirements with downloaded assets.
+- Do not claim YouTube download or publishing automation is available unless verified.
+- No repeated video opening/playback during editing. Open final only once when ready.
+- No multiple drafts/exports unless a specific defect requires correction.
+- No lengthy research or scripting iterations; research only to verify facts essential to the video.
+- No extra software installs or app additions.
+
+USER'S CRITICAL FOOTAGE STYLE CORRECTION � 2026-11-26
+- Do NOT make a destination video that is mostly generic skyline, waterfront, lighthouse, coast, buildings, drone scenery, or scenic establishing shots.
+- User wants REAL, location-specific VIDEO ACTION/EXPERIENCE clips, not scenery compilations.
+- For Navy Pier, prioritize actual Centennial Wheel rotating/riding, amusement/swing rides in motion, carousel operating, people walking the pier/prominade, tour boats departing/passing, fireworks over the pier, Crystal Gardens or other actual attractions/events.
+- Every scene should show a distinct activity, attraction, or recognizable on-location experience. Use scenery only as a very brief opener/closer if needed; never let it dominate.
+- Do not recommend or restrict sourcing to paid/licensed stock libraries as the default. Search broadly across publicly accessible video sources and attempt direct clip retrieval from the most useful sources. Do not tell user to download footage.
+- Still do not falsely claim a clip is public domain, licensed, or authorized when that has not been verified; respect access controls and do not misrepresent rights.
+- Reject generic Chicago skyline, generic lake, unrelated lighthouse, or other non-specific stock clips as substitutes for Navy Pier attractions.
+
+[executed on device: DESKTOP-FJBG8PK (75789f18-24ae-46b2-9742-713c64310576)]
