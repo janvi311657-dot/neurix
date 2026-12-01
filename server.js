@@ -39,8 +39,8 @@ function allowRequest(key) {
   recent.push(now); requests.set(key, recent); return true;
 }
 async function generate(req, res) {
-  if (!process.env.NEURIX_AI_API_KEY || !process.env.NEURIX_AI_MODEL) {
-    return json(res, 503, { error:'ai_provider_not_configured', message:'Configure the server-side AI provider before generating content.' });
+  if (!process.env.NEURIX_AI_MODEL) {
+    return json(res, 503, { error:'ai_provider_not_configured', message:'Configure the server-side AI model before generating content.' });
   }
   const ip = req.socket.remoteAddress || 'local';
   if (!allowRequest(ip)) return json(res, 429, { error:'rate_limited' });
@@ -53,11 +53,17 @@ async function generate(req, res) {
   const base = (process.env.NEURIX_AI_BASE_URL || 'https://api.openai.com/v1').replace(/\/+$/, '');
   let endpoint;
   try { endpoint = new URL(base + '/chat/completions'); } catch { return json(res, 500, { error:'invalid_ai_base_url' }); }
-  if (endpoint.protocol !== 'https:' && endpoint.hostname !== '127.0.0.1' && endpoint.hostname !== 'localhost') return json(res, 500, { error:'ai_endpoint_must_use_https' });
+  const localHttp = endpoint.protocol === 'http:' && ['127.0.0.1','localhost','[::1]'].includes(endpoint.hostname);
+  if (endpoint.protocol !== 'https:' && !localHttp) return json(res, 500, { error:'ai_endpoint_must_use_https_or_localhost' });
+  if (!process.env.NEURIX_AI_API_KEY && !localHttp) {
+    return json(res, 503, { error:'ai_provider_not_configured', message:'A server-side API key is required for cloud AI providers.' });
+  }
   try {
+    const headers = { 'content-type':'application/json' };
+    if (process.env.NEURIX_AI_API_KEY) headers.authorization = 'Bearer ' + process.env.NEURIX_AI_API_KEY;
     const upstream = await fetch(endpoint, {
       method:'POST',
-      headers:{ 'authorization':'Bearer ' + process.env.NEURIX_AI_API_KEY, 'content-type':'application/json' },
+      headers,
       body:JSON.stringify({
         model:process.env.NEURIX_AI_MODEL,
         temperature:0.7,
