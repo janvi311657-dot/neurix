@@ -1,5 +1,3 @@
-[Reading 117 lines from start (total: 117 lines, 0 remaining)]
-
 import os
 import subprocess
 import webbrowser
