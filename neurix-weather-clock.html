@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1524">
+  <title>NEURIX — Weather & World Clock</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #0b1524; color: #eff7ff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; padding: 28px 16px; }
+    main { width: min(760px, 100%); margin: 0 auto; }
+    h1 { font-size: clamp(1.7rem, 5vw, 2.4rem); margin: 0 0 18px; }
+    h2 { font-size: 1.15rem; margin: 0 0 14px; }
+    .card { padding: clamp(16px, 4vw, 24px); border: 1px solid #26374d; border-radius: 18px; background: #111f32; box-shadow: 0 12px 35px #0003; }
+    .card + .card { margin-top: 16px; }
+    .search { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; }
+    label { display: grid; gap: 7px; color: #9fb1c5; font-size: .9rem; }
+    input, button { min-height: 44px; border: 1px solid #3b4d64; border-radius: 10px; font: inherit; }
+    input { width: 100%; padding: 10px 12px; background: #0c1827; color: #fff; }
+    button { padding: 10px 16px; background: #58c6a0; border-color: #58c6a0; color: #092016; font-weight: 700; cursor: pointer; }
+    button:hover { filter: brightness(1.08); }
+    button:focus-visible, input:focus-visible { outline: 3px solid #b4f4df; outline-offset: 2px; }
+    #status { min-height: 1.5em; margin: 12px 0 0; color: #9fb1c5; }
+    #status.error { color: #ffaaa7; }
+    #weather { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; margin-top: 12px; }
+    #weather[hidden] { display: none; }
+    #place { font-weight: 700; }
+    #condition, .muted { color: #9fb1c5; }
+    #temperature { font-size: clamp(2.5rem, 12vw, 4rem); font-weight: 800; white-space: nowrap; }
+    #clocks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .clock { padding: 14px 8px; text-align: center; border-radius: 14px; background: #0c1827; }
+    .clock-name, .clock-date { display: block; color: #9fb1c5; }
+    .clock-time { display: block; margin: 5px 0; font-size: clamp(1.15rem, 4vw, 1.5rem); font-weight: 750; font-variant-numeric: tabular-nums; }
+    footer { margin: 16px 2px; color: #8295aa; font-size: .82rem; }
+    @media (max-width: 560px) { .search { grid-template-columns: 1fr; } .search button { width: 100%; } #clocks { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>NEURIX Weather &amp; World Clock</h1>
+    <section class="card" aria-labelledby="weather-heading">
+      <h2 id="weather-heading">Current weather</h2>
+      <form id="weather-form" class="search">
+        <label for="location">Search a city
+          <input id="location" name="location" value="New York" autocomplete="off" required maxlength="100" placeholder="e.g. Lahore">
+        </label>
+        <button id="search-button" type="submit">Search weather</button>
+      </form>
+      <p id="status" role="status" aria-live="polite">Loading weather…</p>
+      <div id="weather" aria-live="polite" hidden>
+        <div><div id="place"></div><p id="condition" class="muted"></p></div>
+        <div id="temperature" aria-label="Temperature"></div>
+      </div>
+    </section>
+    <section class="card" aria-labelledby="clocks-heading">
+      <h2 id="clocks-heading">World clocks</h2>
+      <div id="clocks">
+        <article class="clock" data-zone="America/New_York"><span class="clock-name">New York</span><time class="clock-time"></time><span class="clock-date"></span></article>
+        <article class="clock" data-zone="Europe/London"><span class="clock-name">London</span><time class="clock-time"></time><span class="clock-date"></span></article>
+        <article class="clock" data-zone="Asia/Tokyo"><span class="clock-name">Tokyo</span><time class="clock-time"></time><span class="clock-date"></span></article>
+      </div>
+    </section>
+    <footer>Weather data from Open-Meteo. No API key required. Weather search needs an internet connection.</footer>
+  </main>
+  <script>
+    (() => {
+      'use strict';
+      const weatherCodes = {
+        0: 'Clear sky', 1: 'Mostly clear', 2: 'Partly cloudy', 3: 'Overcast',
+        45: 'Fog', 48: 'Rime fog', 51: 'Light drizzle', 53: 'Drizzle', 55: 'Heavy drizzle',
+        56: 'Freezing drizzle', 57: 'Heavy freezing drizzle', 61: 'Light rain', 63: 'Rain',
+        65: 'Heavy rain', 66: 'Freezing rain', 67: 'Heavy freezing rain', 71: 'Light snow',
+        73: 'Snow', 75: 'Heavy snow', 77: 'Snow grains', 80: 'Rain showers', 81: 'Rain showers',
+        82: 'Heavy rain showers', 85: 'Snow showers', 86: 'Heavy snow showers',
+        95: 'Thunderstorm', 96: 'Thunderstorm with hail', 99: 'Thunderstorm with heavy hail'
+      };
+      const form = document.getElementById('weather-form');
+      const input = document.getElementById('location');
+      const button = document.getElementById('search-button');
+      const status = document.getElementById('status');
+      const result = document.getElementById('weather');
+      let requestNumber = 0;
+
+      async function fetchJson(url) {
+        const response = await fetch(url, { signal: AbortSignal.timeout(12000) });
+        if (!response.ok) throw new Error('The weather service is temporarily unavailable. Try again shortly.');
+        return response.json();
+      }
+
+      async function showWeather(city) {
+        const currentRequest = ++requestNumber;
+        status.classList.remove('error');
+        status.textContent = 'Loading weather…';
+        result.hidden = true;
+        button.disabled = true;
+        try {
+          const geocodeUrl = new URL('https://geocoding-api.open-meteo.com/v1/search');
+          geocodeUrl.search = new URLSearchParams({ name: city, count: '1', language: 'en', format: 'json' });
+          const geo = await fetchJson(geocodeUrl);
+          if (!geo.results?.length) throw new Error('City not found. Check the spelling and try again.');
+          const location = geo.results[0];
+          const forecastUrl = new URL('https://api.open-meteo.com/v1/forecast');
+          forecastUrl.search = new URLSearchParams({
+            latitude: String(location.latitude), longitude: String(location.longitude),
+            current: 'temperature_2m,weather_code', temperature_unit: 'celsius'
+          });
+          const forecast = await fetchJson(forecastUrl);
+          const temperature = forecast.current?.temperature_2m;
+          if (!Number.isFinite(Number(temperature))) throw new Error('Weather data was unavailable for this city.');
+          if (currentRequest !== requestNumber) return;
+          document.getElementById('place').textContent = [location.name, location.admin1, location.country].filter(Boolean).join(', ');
+          document.getElementById('condition').textContent = weatherCodes[forecast.current.weather_code] || 'Local conditions';
+          document.getElementById('temperature').textContent = Math.round(Number(temperature)) + '°C';
+          result.hidden = false;
+          status.textContent = '';
+        } catch (error) {
+          if (currentRequest !== requestNumber) return;
+          status.textContent = error.name === 'TimeoutError' ? 'Request timed out. Check your connection and try again.' : (error.message || 'Could not load weather.');
+          status.classList.add('error');
+        } finally {
+          if (currentRequest === requestNumber) button.disabled = false;
+        }
+      }
+
+      function updateClocks() {
+        const now = new Date();
+        document.querySelectorAll('.clock[data-zone]').forEach(card => {
+          const zone = card.dataset.zone;
+          const time = card.querySelector('.clock-time');
+          const date = card.querySelector('.clock-date');
+          try {
+            time.textContent = new Intl.DateTimeFormat('en-GB', {
+              timeZone: zone, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+            }).format(now);
+            time.dateTime = now.toISOString();
+            date.textContent = new Intl.DateTimeFormat('en-US', {
+              timeZone: zone, weekday: 'short', month: 'short', day: 'numeric'
+            }).format(now);
+          } catch {
+            time.textContent = 'Unavailable';
+            date.textContent = 'Unsupported time zone';
+          }
+        });
+      }
+
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        const city = input.value.trim();
+        if (city) showWeather(city);
+      });
+      updateClocks();
+      window.setInterval(updateClocks, 1000);
+      showWeather(input.value.trim());
+    })();
+  </script>
+</body>
+</html>
