@@ -38,3 +38,31 @@ test('studio supports editable generated content and safe draft editing', () => 
   assert.match(html, /data-edit/);
   assert.match(html, /Save draft for review/);
 });
+
+const { spawn } = require('node:child_process');
+const net = require('node:net');
+
+test('local server responds to health and reports missing AI configuration', async (t) => {
+  const probe = net.createServer();
+  await new Promise((resolve, reject) => probe.listen(0, '127.0.0.1', resolve).once('error', reject));
+  const port = probe.address().port;
+  await new Promise(resolve => probe.close(resolve));
+  const child = spawn(process.execPath, [path.join(root, 'server.js')], {
+    env: { ...process.env, HOST:'127.0.0.1', PORT:String(port), NEURIX_AI_API_KEY:'', NEURIX_AI_MODEL:'' },
+    stdio:'ignore'
+  });
+  t.after(() => { if (!child.killed) child.kill(); });
+  let health;
+  for (let attempt=0; attempt<40; attempt++) {
+    try { health = await fetch('http://127.0.0.1:' + port + '/healthz'); break; }
+    catch { await new Promise(resolve => setTimeout(resolve, 100)); }
+  }
+  assert.ok(health, 'server should start within four seconds');
+  assert.equal(health.status, 200);
+  const status = await fetch('http://127.0.0.1:' + port + '/api/generate', {
+    method:'POST', headers:{'content-type':'application/json'},
+    body:JSON.stringify({brief:'A useful launch post',platform:'Instagram',kind:'Post copy'})
+  });
+  assert.equal(status.status, 503);
+  assert.equal((await status.json()).error, 'ai_provider_not_configured');
+});
