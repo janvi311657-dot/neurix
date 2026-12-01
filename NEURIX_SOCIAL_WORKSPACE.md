@@ -23,3 +23,11 @@ No provider AI, social OAuth, account connection, live analytics, messaging, or 
 ## Production gates
 
 Do not deploy publicly until authentication, tenant isolation, authorization, encrypted provider credentials, secure OAuth callbacks, CSRF protections, rate limits, audit logs, and private media storage are implemented and tested.
+
+## AI Content Generation (provider adapter)
+The Content Studio now includes an AI generation action and an editable output field. The server reads provider credentials only from environment variables:
+- `NEURIX_AI_API_KEY` (required)
+- `NEURIX_AI_MODEL` (required)
+- `NEURIX_AI_BASE_URL` (optional; defaults to the OpenAI API-compatible endpoint)
+
+No API key is stored in browser code or committed to Git. If the provider is not configured, the endpoint returns a clear 503 response and the user can still create and edit manual drafts. The generation endpoint has a request-size limit, basic per-process rate limiting, and a 45-second upstream timeout. This remains a local prototype, not a production multi-user service.
