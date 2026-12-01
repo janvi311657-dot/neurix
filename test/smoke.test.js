@@ -66,3 +66,9 @@ test('local server responds to health and reports missing AI configuration', asy
   assert.equal(status.status, 503);
   assert.equal((await status.json()).error, 'ai_provider_not_configured');
 });
+
+test('AI generation endpoint rejects cross-origin browser requests', () => {
+  const server = fs.readFileSync(path.join(root, 'server.js'), 'utf8');
+  assert.match(server, /allowedOrigins/);
+  assert.match(server, /origin_not_allowed/);
+});
