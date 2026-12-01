@@ -87,6 +87,9 @@ const server = http.createServer(async (req,res) => {
   if (req.url === '/healthz') return json(res, 200, { ok:true, app:'NEURIX', mode:'local-prototype' });
   if (req.url === '/api/generate') {
     if (req.method !== 'POST') { res.writeHead(405, { allow:'POST' }); return res.end('Method not allowed'); }
+    const origin = req.headers.origin;
+    const allowedOrigins = new Set(['http://127.0.0.1:' + PORT, 'http://localhost:' + PORT]);
+    if (origin && !allowedOrigins.has(origin)) return json(res, 403, { error:'origin_not_allowed' });
     return generate(req,res);
   }
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); return res.end('Method not allowed'); }
