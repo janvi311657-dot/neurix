@@ -1,5 +1,3 @@
-[Reading 162 lines from start (total: 162 lines, 0 remaining)]
-
 // Free-tier AI provider router for NEURIX. Paid models are blocked.
 const videoRules = require('./video_rules');
 async function parseProviderResponse(response, label) {
