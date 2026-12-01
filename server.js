@@ -18,11 +18,14 @@ function json(res, status, payload) {
 function readJson(req) {
   return new Promise((resolve, reject) => {
     let body = '';
+    let tooLarge = false;
     req.on('data', chunk => {
+      if (tooLarge) return;
       body += chunk;
-      if (Buffer.byteLength(body) > MAX_BODY) { reject(Object.assign(new Error('body_too_large'), { status:413 })); req.destroy(); }
+      if (Buffer.byteLength(body) > MAX_BODY) { tooLarge = true; body = ''; }
     });
     req.on('end', () => {
+      if (tooLarge) return reject(Object.assign(new Error('body_too_large'), { status:413 }));
       try { resolve(JSON.parse(body || '{}')); }
       catch { reject(Object.assign(new Error('invalid_json'), { status:400 })); }
     });
@@ -59,7 +62,7 @@ async function generate(req, res) {
         model:process.env.NEURIX_AI_MODEL,
         temperature:0.7,
         messages:[
-          { role:'system', content:'You are NEURIX, a careful social content assistant. Create useful, original content suited to the requested platform and format. Do not claim facts not provided. Return only the content draft.' },
+          { role:'system', content:kind.toLowerCase().includes('repurpose') ? 'You are NEURIX Repurpose Studio. Transform the supplied source into a fresh, platform-appropriate draft while preserving its factual meaning. Improve the hook and structure, do not invent facts, and do not copy long passages verbatim. If the requested platform is Multi-platform, return clearly labeled variations for Instagram, YouTube Shorts, TikTok and LinkedIn. Return only the drafts.' : 'You are NEURIX, a careful social content assistant. Create useful, original content suited to the requested platform and format. Do not claim facts not provided. Return only the content draft.' },
           { role:'user', content:'Platform: ' + platform + '\\nContent type: ' + kind + '\\nBrief: ' + brief }
         ]
       }),
