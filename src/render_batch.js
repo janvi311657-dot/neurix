@@ -26,5 +26,3 @@ for(let i=0;i<count;i++){
 }
 fs.writeFileSync(manifestPath,JSON.stringify({ok:true,count,duration,outputDir:outDir,music:!!musicPath,videos:manifest},null,2));
 console.log(JSON.stringify({ok:true,count,duration,outputDir:outDir,music:!!musicPath,titleOverlay:!!titleText,titleText}));
-
-[executed on device: DESKTOP-FJBG8PK (75789f18-24ae-46b2-9742-713c64310576)]
