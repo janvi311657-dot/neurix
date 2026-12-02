@@ -29,7 +29,7 @@ def parse(raw):
  if q in ("time","waqt batao","time batao","समय","समय बताओ"): return ("time",None)
  # Search phrases across English/Roman Urdu/Hindi.
  m=re.match(r"^(search|google|find|search karo|internet par dhoondo|dhoondo|खोजो|सर्च करो)\s+(.+)$",raw,re.I)
- if m: return ("search",m.group(2).strip())
+ if m: return ("search",m.group(2).strip().lower())
  m=re.match(r"^(create folder|make folder|folder banao|folder bana do|फ़ोल्डर बनाओ)\s+(.+)$",raw,re.I)
  if m: return ("folder",m.group(2).strip())
  if q in SITES: return ("site",q)
