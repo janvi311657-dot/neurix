@@ -40,5 +40,3 @@ class ActionTests(unittest.TestCase):
         self.assertFalse(result["ok"])
 
 if __name__ == "__main__": unittest.main(verbosity=2)
-
-[executed on device: DESKTOP-FJBG8PK (75789f18-24ae-46b2-9742-713c64310576)]
