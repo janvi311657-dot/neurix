@@ -66,5 +66,3 @@ async function downloadVideo(id,rootDir=path.join(__dirname,'renders','commons_a
  return {path:target,folder:rootDir,title:item.title,license:item.license,alreadyDownloaded:false};
 }
 module.exports={searchVideos,downloadVideo,allowedLicense};
-
-[executed on device: DESKTOP-FJBG8PK (75789f18-24ae-46b2-9742-713c64310576)]
