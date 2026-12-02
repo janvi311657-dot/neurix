@@ -387,4 +387,3 @@ Legacy Python prototype tests are stale tests for server.py/aixora.py, not curre
 - Temporary patch helper scripts are removed after verification. No API credentials, paid services, new dependencies, public deployment or external publishing.
 - Next safe steps: manually exercise the new Calendar edit/remove/filter UI in the browser, then continue feature QA. Keep authentication, secure sessions and account-level isolation as mandatory gates before public hosting.
 
-[executed on device: DESKTOP-FJBG8PK (75789f18-24ae-46b2-9742-713c64310576)]
