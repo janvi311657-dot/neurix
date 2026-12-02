@@ -1,4 +1,3 @@
-[Reading 66 lines from start (total: 66 lines, 0 remaining)]
 
 // Wikimedia Commons video-only discovery and licensed local download for NEURIX.
 const fs=require('fs'),path=require('path'),crypto=require('crypto');
