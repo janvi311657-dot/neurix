@@ -1,4 +1,3 @@
-[Reading 62 lines from start (total: 62 lines, 0 remaining)]
 
 const fs=require('node:fs');
 const path=require('node:path');
