@@ -160,5 +160,3 @@ async function createVideoPackage(options={}) {
   return {provider,language,style,duration,title,hook,voiceover,captions,cta,scenePlan,sceneCount:sceneChoice.sceneCount,sceneCountMode:sceneChoice.sceneCountMode,postCaption,hashtags};
 }
 module.exports = { status, chat, council, createVideoPackage };
-
-[executed on device: DESKTOP-FJBG8PK (75789f18-24ae-46b2-9742-713c64310576)]
