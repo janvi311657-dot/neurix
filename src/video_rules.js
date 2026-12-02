@@ -37,5 +37,3 @@ function sourceLinks(idea) {
   };
 }
 module.exports = { sceneCountMention, chooseSceneCount, sourceQuery, sourceLinks, MAX_SCENES };
-
-[executed on device: DESKTOP-FJBG8PK (75789f18-24ae-46b2-9742-713c64310576)]
