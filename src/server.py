@@ -65,5 +65,3 @@ class Handler(BaseHTTPRequestHandler):
 if __name__=="__main__":
  print(f"NEURIX v0.3 running at http://{HOST}:{PORT}")
  HTTPServer((HOST,PORT),Handler).serve_forever()
-
-[executed on device: DESKTOP-FJBG8PK (75789f18-24ae-46b2-9742-713c64310576)]
