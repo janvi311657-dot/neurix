@@ -62,5 +62,3 @@ function remove(input){
  rows.splice(index,1);write(rows);return true;
 }
 module.exports={list,add,update,remove,validate,validLocalDate};
-
-[executed on device: DESKTOP-FJBG8PK (75789f18-24ae-46b2-9742-713c64310576)]
