@@ -56,4 +56,3 @@ Official TikTok references:
 - Parallel anonymous free MCP web_search is integrated and has passed a live smoke test.
 - No API subscriptions, purchases, billing upgrades, or account connections were started.
 
-[executed on device: DESKTOP-FJBG8PK (75789f18-24ae-46b2-9742-713c64310576)]
