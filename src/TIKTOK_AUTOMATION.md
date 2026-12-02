@@ -33,5 +33,3 @@ The user enters one natural-language command in Roman Urdu, Hindi, or English, e
 - Sequential batch render: implemented and tested.
 - AI script/caption/post-caption/hashtag generation: wired to the optional configured free-tier provider; AI package parsing is locally tested. Real model generation needs the user's API key.
 - TikTok OAuth and Direct Post: not implemented; requires developer app credentials and scope approval.
-
-[executed on device: DESKTOP-FJBG8PK (75789f18-24ae-46b2-9742-713c64310576)]
