@@ -115,5 +115,3 @@ log("Aixora ready. Roman Urdu ya English mein command type karo.")
 log("Try: open youtube  |  open notepad  |  create folder My Work  |  help\n")
 entry.focus_set()
 root.mainloop()
-
-[executed on device: DESKTOP-FJBG8PK (75789f18-24ae-46b2-9742-713c64310576)]
