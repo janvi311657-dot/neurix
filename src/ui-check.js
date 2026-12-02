@@ -13,5 +13,3 @@ document.querySelector('#runCommand').onclick=runPc;document.querySelector('#pcC
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;const mic=document.querySelector('#mainMic');
 if(SR){const rec=new SR();rec.lang='en-US';rec.interimResults=false;rec.maxAlternatives=1;mic.onclick=()=>{try{rec.start();mic.classList.add('listening');toastMsg('Listening… bolo.')}catch(e){toastMsg('Microphone already active.')}};rec.onresult=e=>{document.querySelector('#mainPrompt').value=e.results[0][0].transcript;mic.classList.remove('listening');};rec.onerror=e=>{mic.classList.remove('listening');toastMsg('Microphone error: '+e.error)};rec.onend=()=>mic.classList.remove('listening');}
 else{mic.onclick=()=>toastMsg('Voice input is unavailable in this browser. Try Microsoft Edge.');}
-
-[executed on device: DESKTOP-FJBG8PK (75789f18-24ae-46b2-9742-713c64310576)]
