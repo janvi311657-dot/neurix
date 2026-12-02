@@ -13,5 +13,3 @@ $s.SetOutputToNull()
 $s.Dispose()
 if(!(Test-Path $OutputPath) -or (Get-Item $OutputPath).Length -lt 1000){throw 'Voiceover audio was not created.'}
 Write-Output "Voiceover created: $OutputPath"
-
-[executed on device: DESKTOP-FJBG8PK (75789f18-24ae-46b2-9742-713c64310576)]
