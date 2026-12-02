@@ -78,5 +78,3 @@ async function renderSegment(file, segment, output) {
   return {output,size:stat.size,duration:actual,verified:true,resolution:'1080x1920'};
 }
 module.exports={validVideoPath,probeVideo,detectScenes,suggestSegments,renderSegment,VIDEO_EXT};
-
-[executed on device: DESKTOP-FJBG8PK (75789f18-24ae-46b2-9742-713c64310576)]
