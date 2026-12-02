@@ -1,4 +1,3 @@
-[Reading 10 lines from start (total: 10 lines, 0 remaining)]
 
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
