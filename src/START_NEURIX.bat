@@ -14,5 +14,3 @@ for /l %%i in (1,1,15) do (
 start "" http://127.0.0.1:8765
 start "" https://chatgpt.com
 endlocal
-
-[executed on device: DESKTOP-FJBG8PK (75789f18-24ae-46b2-9742-713c64310576)]
