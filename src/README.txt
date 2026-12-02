@@ -49,4 +49,3 @@ The test checks health, security headers, TikTok OAuth/PKCE/token refresh, creat
 LEGACY FILES
 server.py, aixora.py and test_aixora.py belong to an earlier Python prototype. START_NEURIX.bat launches the current server.js app.
 
-[executed on device: DESKTOP-FJBG8PK (75789f18-24ae-46b2-9742-713c64310576)]
