@@ -71,4 +71,3 @@ NEXT SAFE IMPLEMENTATION ORDER
 
 This document is a code-based readiness assessment, not a penetration test or a certification.
 
-[executed on device: DESKTOP-FJBG8PK (75789f18-24ae-46b2-9742-713c64310576)]
