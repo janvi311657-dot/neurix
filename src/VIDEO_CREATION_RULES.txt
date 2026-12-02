@@ -51,5 +51,3 @@ USER'S CRITICAL FOOTAGE STYLE CORRECTION � 2026-11-26
 - Do not recommend or restrict sourcing to paid/licensed stock libraries as the default. Search broadly across publicly accessible video sources and attempt direct clip retrieval from the most useful sources. Do not tell user to download footage.
 - Still do not falsely claim a clip is public domain, licensed, or authorized when that has not been verified; respect access controls and do not misrepresent rights.
 - Reject generic Chicago skyline, generic lake, unrelated lighthouse, or other non-specific stock clips as substitutes for Navy Pier attractions.
-
-[executed on device: DESKTOP-FJBG8PK (75789f18-24ae-46b2-9742-713c64310576)]
