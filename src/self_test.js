@@ -750,5 +750,3 @@ async function request(path, options={}) {
   const passedChecks=(fs.readFileSync(__filename,'utf8').match(/assert\./g)||[]).length;
   console.log('ALL '+passedChecks+' CHECKS PASSED');
 })().catch(e => { console.error('SELF-TEST FAILED:', e.stack || e.message); process.exitCode = 1; });
-
-[executed on device: DESKTOP-FJBG8PK (75789f18-24ae-46b2-9742-713c64310576)]
