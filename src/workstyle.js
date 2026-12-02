@@ -71,5 +71,3 @@ function promptContext(p){
  return lines.join('\n');
 }
 module.exports={validId,get,update,clear,learn,promptContext};
-
-[executed on device: DESKTOP-FJBG8PK (75789f18-24ae-46b2-9742-713c64310576)]
