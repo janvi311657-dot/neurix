@@ -124,4 +124,3 @@ async function publishStatus(publishId,fetchImpl=fetch){
 function disconnect(){const file=tokenPath();try{fs.rmSync(file,{force:true})}catch{}return {connected:false};}
 module.exports={status,beginAuthorization,completeAuthorization,creatorInfo,publishVideo,publishStatus,disconnect,tokenPath,inspectVideo,uploadPlan};
 
-[executed on device: DESKTOP-FJBG8PK (75789f18-24ae-46b2-9742-713c64310576)]
