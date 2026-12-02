@@ -128,5 +128,3 @@ function main() {
   console.log(JSON.stringify({ok:true,output:out,clipCount:clips.length,sceneCount:clips.length,duration,verifiedDuration:finalDuration,verified:true,resolution:'1080x1920',fps:30,voiceover:!!voiceText,captions:!!captionText,captionsTiming:'voice-duration weighted timed overlays',titleOverlay:!!titleText,titleText,music:!!musicPath,transition:trans?'crossfade':'none',transitionSeconds:trans,variant}));
 }
 try { main(); } catch (e) { console.error(e.message); process.exit(1); }
-
-[executed on device: DESKTOP-FJBG8PK (75789f18-24ae-46b2-9742-713c64310576)]
