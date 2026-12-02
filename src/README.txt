@@ -44,7 +44,7 @@ PRIVACY AND LIMITS
 
 TESTING
 Run: node self_test.js
-The test checks health, security headers, TikTok OAuth/PKCE/token refresh, creator privacy, mocked Direct Post upload/chunk/status checks, Commons license filtering/download attribution, actual FFmpeg title-overlay export, Clip Studio upload/scene-analysis/render/download round trip, UI syntax, provider safeguards, AI Council synthesis, campaign data safety, safe PC commands and 15–20 second renderer validation. Latest full regression: 317 checks passed. Public launch remains blocked until secure authentication and per-account isolation are implemented.
+The test checks health, security headers, TikTok OAuth/PKCE/token refresh, creator privacy, mocked Direct Post upload/chunk/status checks, Commons license filtering/download attribution, actual FFmpeg title-overlay export, Clip Studio upload/scene-analysis/render/download round trip, UI syntax, provider safeguards, AI Council synthesis, campaign data safety, safe PC commands and 15–20 second renderer validation. Latest full regression: 329 checks passed (2026-11-30, as recorded in the v0.34 handoff). Public launch remains blocked until secure authentication and per-account isolation are implemented.
 
 LEGACY FILES
 server.py, aixora.py and test_aixora.py belong to an earlier Python prototype. START_NEURIX.bat launches the current server.js app.
