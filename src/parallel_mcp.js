@@ -87,5 +87,3 @@ async function fetchPages(urls, objective) {
   return callTool('web_fetch',{urls:cleanUrls,objective:task});
 }
 module.exports = { search, fetchPages };
-
-[executed on device: DESKTOP-FJBG8PK (75789f18-24ae-46b2-9742-713c64310576)]
