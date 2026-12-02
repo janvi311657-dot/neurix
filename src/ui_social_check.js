@@ -9,5 +9,3 @@ async function saveSocialCampaign(){const status=document.getElementById('sgStat
 
 fetch('/health').then(r=>r.json()).then(()=>document.getElementById('status').textContent='PC connected').catch(()=>document.getElementById('status').textContent='Offline');
 loadSocialCampaigns();
-
-[executed on device: DESKTOP-FJBG8PK (75789f18-24ae-46b2-9742-713c64310576)]
