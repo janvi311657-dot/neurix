@@ -10,5 +10,3 @@ function add(data){const items=read(),now=new Date().toISOString(),item={id:data
 function update(id,changes){const items=read(),i=items.findIndex(x=>x.id===id);if(i<0)throw new Error('Clip Studio project not found.');items[i]={...items[i],...changes,updatedAt:new Date().toISOString()};save(items);return items[i];}
 function remove(id){const items=read(),i=items.findIndex(x=>x.id===id);if(i<0)throw new Error('Clip Studio project not found.');const item=items.splice(i,1)[0];save(items);return item;}
 module.exports={list,add,update,remove};
-
-[executed on device: DESKTOP-FJBG8PK (75789f18-24ae-46b2-9742-713c64310576)]
