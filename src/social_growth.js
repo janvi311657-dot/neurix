@@ -39,5 +39,3 @@ function add(d){
  const items=load();items.unshift(item);save(items.slice(0,500));return item;
 }
 module.exports={list,add};
-
-[executed on device: DESKTOP-FJBG8PK (75789f18-24ae-46b2-9742-713c64310576)]
