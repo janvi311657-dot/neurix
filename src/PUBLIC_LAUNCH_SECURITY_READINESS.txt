@@ -1,0 +1,73 @@
+NEURIX — PUBLIC LAUNCH SECURITY READINESS
+Updated: 2026-11-30
+Code reviewed: v0.34 (server.js, clip_studio.js, local_security.js, content_calendar.js and current project constraints inspected 2026-11-30)
+
+STATUS
+NOT READY for public or multi-user hosting.
+This is a single-PC application bound to 127.0.0.1. The local-only startup guard is deliberate. Do not remove it or put the app behind a public reverse proxy until every launch gate below is met.
+
+LOCAL PROTECTIONS VERIFIED IN v0.34
+- Server binds to 127.0.0.1 only.
+- Startup guard rejects non-loopback binding and NEURIX_PUBLIC_MODE=true/1/public.
+- Each request must come from a loopback peer and use an approved Host header.
+- Unexpected browser Origin / cross-site Fetch Metadata is rejected.
+- JSON API endpoints require application/json and have request-size limits.
+- Existing security headers, CSP, no-store API responses, allowlisted PC commands and renderer validation remain enabled.
+- Long Video Clip Studio accepts only MP4/MOV/WebM/M4V, enforces a 250 MB streaming upload cap, writes files under a private local folder with random IDs, validates media with FFprobe, and only serves rendered MP4 downloads from a strict filename allowlist.
+- Content Calendar stores plans under browser UUIDs and validates/atomically writes records; browser UUIDs are not authentication or tenant authorization.
+- Regression suite: 329 checks passed (2026-11-30), including Clip Studio upload, analysis, manual start adjustment, render and download round trip; end-time trim is client-validated and the server revalidates duration and source bounds; Content Calendar edit/remove and text/platform/status filters are covered by regression tests.
+
+IMPORTANT LIMITS FOUND IN THE CURRENT CODE
+1. Workstyle identity is not authentication.
+   index.html creates a browser UUID and sends clientId with requests. workstyle.js uses that UUID as a filename under data/workstyles. A caller who can obtain another UUID may access that profile. Never use clientId as a tenant/account authorization decision.
+
+2. Campaign records are shared on this PC; Content Calendar plans are filtered by browser UUID, but that UUID is not authentication.
+   social_growth.js stores all campaigns in one data/social_campaigns.json array. Records do not have an authenticated owner/account ID.
+
+3. TikTok token storage is one local token file.
+   tiktok.js writes to the current Windows user's AppData\Roaming\NEURIX\tiktok_tokens.json. This is suitable for the one-PC prototype, not for multiple customer OAuth grants.
+
+4. Media and render outputs are shared host folders.
+   renders, Commons downloads, temp files and manifests are stored under the project directory. A public service needs private per-account storage, ownership checks, quotas and isolated render workers.
+
+5. AI provider keys are process-wide.
+   Gemini, Groq and OpenRouter credentials are read from Windows process environment variables. All local users of this process share those configured provider credentials and quotas. A hosted BYOK design needs encrypted per-account credentials or a clearly disclosed platform-owned provider model.
+
+6. PC Control must not run as a public web feature.
+   /command launches applications, opens websites and creates folders on the host PC. It must be disabled in a hosted multi-user deployment or redesigned as a separately paired, authenticated desktop agent with explicit user consent.
+
+7. Local OAuth and upload flow is not a hosted multi-tenant OAuth architecture.
+   TikTok callback/state/session/token handling currently assumes one local application instance and one local token store. Per-account OAuth state and token vaults are required.
+
+PUBLIC MULTI-USER LAUNCH GATES — ALL REQUIRED
+[ ] Real registration/sign-in with verified account identity. Use a proven identity provider or a carefully reviewed password system; do not invent a toy login.
+[ ] Secure server-owned sessions, opaque session IDs, hashed session storage, expiry, logout/revocation, HttpOnly + Secure + SameSite cookies, CSRF protection and HTTPS.
+[ ] Server derives accountId only from the verified session. Ignore client-supplied accountId/clientId for authorization.
+[ ] Every API route has an explicit authentication and authorization policy. Test unauthenticated, cross-account and role escalation attempts.
+[ ] Separate campaigns, workstyle preferences, connected social accounts, OAuth states, credentials, render jobs, source downloads, logs and files per account.
+[ ] Encrypt provider and social tokens at rest using a managed secret/key service. Never log tokens; support revoke/rotate/delete.
+[ ] Move rendering to isolated worker processes/containers with time, memory, disk and concurrency limits. Store outputs in private object storage and authorize every download.
+[ ] Disable local PC Control on hosted nodes. No arbitrary path access to another tenant's files.
+[ ] Add per-account and per-IP rate limits, daily/monthly usage quotas, abuse controls and billing/plan enforcement before monetization.
+[ ] Add data export/deletion, retention schedule, backups, restore tests, privacy notice and provider data-sharing disclosure.
+[ ] Production CSP nonce/hash policy, HTTPS, secure cookie configuration, dependency scanning, audit logs and independent penetration/security review.
+[ ] Verify each social platform's current app review, scope, publishing and data-use requirements before claiming the integration is live.
+
+MANDATORY TENANT-ISOLATION TESTS
+- Create accounts A and B. A cannot read, change, delete, publish, or download B's campaigns, memories, tokens, media, jobs or reports.
+- Guessing/changing browser UUIDs or URL parameters never changes account identity.
+- Expired, revoked and forged sessions are rejected on every protected route.
+- Account deletion removes or schedules deletion of all tenant-owned records, credentials and media.
+- Concurrent render jobs cannot write into another account's workspace.
+- PC Control is unavailable from hosted customer sessions.
+
+NEXT SAFE IMPLEMENTATION ORDER
+1. Choose the production hosting and identity architecture; keep the current v0.26 local app on loopback.
+2. Implement authenticated server sessions and tenant ID derivation in a separate branch.
+3. Move each persistent data domain to tenant-scoped storage and migrate only after ownership is confirmed.
+4. Add two-account isolation tests before enabling any public route.
+5. Add isolated render workers, private storage, quotas, billing and platform OAuth.
+6. Only then remove the public-mode startup block after security review.
+
+This document is a code-based readiness assessment, not a penetration test or a certification.
+
