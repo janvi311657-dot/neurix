@@ -31,7 +31,7 @@ jobs:
             node --check "$file"
           done
       - name: Verify TikTok PKCE S256 Base64URL test vector
-        run: node -e "const t=require('./src/tiktok'); const actual=t.createCodeChallenge('dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk'); if(actual!=='E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstudA4') { console.error('PKCE RFC 7636 vector failed'); process.exit(1); } console.log('PKCE RFC 7636 S256 vector passed');"
+        run: node -e "const t=require('./src/tiktok'); const actual=t.createCodeChallenge('dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk'); if(actual!=='E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM') { console.error('PKCE RFC 7636 vector failed'); process.exit(1); } console.log('PKCE RFC 7636 S256 vector passed');"
       - name: Compile-check recovered Python modules
         run: python -m py_compile src/aixora.py src/server.py src/test_aixora.py
       - name: Run legacy Python parser and safe-action tests
