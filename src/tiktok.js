@@ -27,12 +27,13 @@ function status(){
  let tokens=null,tokenError=null;try{tokens=readTokens()}catch(e){tokenError=e.message}
  return {configured:c.missing.length===0,connected:!!(tokens?.refresh_token||tokens?.access_token),scopes:tokens?.scope||'',expiresAt:tokens?.expires_at||null,missing:c.missing,tokenError};
 }
+function createCodeChallenge(verifier){return crypto.createHash('sha256').update(String(verifier)).digest('base64url');}
 function beginAuthorization(){
  const c=config();if(c.missing.length)throw new Error('TikTok Developer app credentials are missing: '+c.missing.join(', ')+'. Add them as local Windows environment variables and restart NEURIX.');
  for(const [key,value] of sessions)if(Date.now()-value.createdAt>5*60*1000)sessions.delete(key);
  const state=crypto.randomBytes(32).toString('hex');
  const verifier=crypto.randomBytes(48).toString('base64url').slice(0,64);
- const challenge=crypto.createHash('sha256').update(verifier).digest('hex');
+ const challenge=createCodeChallenge(verifier);
  sessions.set(state,{verifier,createdAt:Date.now()});
  const url=new URL(AUTHORIZE);
  for(const [k,v] of Object.entries({client_key:c.clientKey,response_type:'code',scope:'user.info.basic,video.publish',redirect_uri:c.redirectUri,state,code_challenge:challenge,code_challenge_method:'S256'}))url.searchParams.set(k,v);
@@ -122,5 +123,5 @@ async function publishStatus(publishId,fetchImpl=fetch){
  return result.data||result;
 }
 function disconnect(){const file=tokenPath();try{fs.rmSync(file,{force:true})}catch{}return {connected:false};}
-module.exports={status,beginAuthorization,completeAuthorization,creatorInfo,publishVideo,publishStatus,disconnect,tokenPath,inspectVideo,uploadPlan};
+module.exports={status,beginAuthorization,completeAuthorization,creatorInfo,publishVideo,publishStatus,disconnect,tokenPath,inspectVideo,uploadPlan,createCodeChallenge};
 
