@@ -164,7 +164,7 @@ async function request(path, options={}) {
     assert.equal(authUrl.searchParams.get('scope'),'user.info.basic,video.publish');
     assert.equal(authUrl.searchParams.get('redirect_uri'),process.env.TIKTOK_REDIRECT_URI);
     assert.match(authUrl.searchParams.get('code_challenge')||'',/^[A-Za-z0-9_-]{43}$/,'TikTok S256 challenge must be unpadded Base64URL');
-    assert.equal(tiktok.createCodeChallenge('dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk'),'E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstudA4','TikTok PKCE S256 challenge matches the RFC 7636 Base64URL test vector');
+    assert.equal(tiktok.createCodeChallenge('dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk'),'E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM','TikTok PKCE S256 challenge matches the RFC 7636 Base64URL test vector');
     assert.equal(authUrl.searchParams.get('code_challenge_method'),'S256');
     await assert.rejects(()=>tiktok.completeAuthorization(new URLSearchParams({state:'wrong-state',code:'mock'})),/state is missing/);
     const state=authUrl.searchParams.get('state');
