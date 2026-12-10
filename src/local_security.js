@@ -20,5 +20,12 @@ function assertLocalOnly({ host, publicMode } = {}) {
   }
   return true;
 }
-module.exports = { isAllowedHost, isLoopbackAddress, assertLocalOnly };
+function isTikTokCallbackRequest(method, requestTarget) {
+  if (method !== 'GET' || typeof requestTarget !== 'string') return false;
+  // Keep the raw path: do not decode or normalize attacker-controlled variants.
+  const queryIndex = requestTarget.indexOf('?');
+  const rawPath = queryIndex === -1 ? requestTarget : requestTarget.slice(0, queryIndex);
+  return rawPath === '/tiktok/callback';
+}
+module.exports = { isAllowedHost, isLoopbackAddress, assertLocalOnly, isTikTokCallbackRequest };
 
